@@ -47,7 +47,8 @@ A freelance Korean–English interpreter who:
 
 - PDF, DOCX, PPTX, HTML, or OCR input; multiple files or batch mode.
 - Chunking or summarizing documents longer than the 12,000-character cap.
-- Saving or reusing glossaries across jobs, editing terms, or a web/GUI.
+- Saving or reusing glossaries across jobs, editing terms, or a remote/hosted
+  web UI. The optional local one-page UI (`src/web.py`) is in scope.
 - Language pairs other than Korean–English.
 - Cloud APIs, authentication, API keys, or sending data off-machine.
 - Automatic retry, streaming output, token counting, or prompt-tuning flags.
@@ -59,7 +60,7 @@ A freelance Korean–English interpreter who:
 
 - Python 3.9+ standard library only: `argparse`, `csv`, `json`, `urllib.request`,
   `pathlib`, `sys`, `os`.
-- One runtime script: `src/glossary.py`.
+- CLI: `src/glossary.py`. Optional local web UI: `src/web.py` (`http.server`).
 - Model: any OpenAI-compatible `POST {MODEL_URL}/chat/completions`, specifically
   llmman serving `gemma3:4b`.
 - Optional packaging: `Containerfile` based on `python:3-alpine` (client only;
@@ -82,6 +83,13 @@ python3 src/glossary.py prep.txt -o glossary.csv
 MODEL_URL=http://127.0.0.1:17434/v1 \
 MODEL_NAME=gemma3:4b \
 python3 src/glossary.py prep.txt
+```
+
+Optional web UI:
+
+```sh
+python3 src/web.py
+# open http://127.0.0.1:8080
 ```
 
 `.env.example` documents the two variables but is not loaded by the script.

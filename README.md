@@ -42,6 +42,20 @@ Without `-o`, the CSV is printed to stdout. With `-o`, it is written to that fil
 overwriting an existing file. `-o` writes UTF-8 with a BOM so Excel opens Korean
 correctly; stdout is plain UTF-8.
 
+## Web UI
+
+The optional one-page web UI uses the same `MODEL_URL` and `MODEL_NAME` settings.
+Keep llmman running as above, then start the web server:
+
+```sh
+python3 src/web.py
+```
+
+Open <http://127.0.0.1:8080>. Paste English prep text, click **Make glossary**,
+review the table, and click **Download CSV** to save a UTF-8 CSV with a BOM.
+Empty input and model-server errors are shown on the page. The web server only
+listens on `127.0.0.1`.
+
 ## Example input
 
 `tests/fixtures/demo.txt`:
